@@ -16,3 +16,7 @@ Transformation methods implemented in the repository TransformationFromScratch_I
 - Power Transformation: Applies a power-law transformation for contrast enhancement.
 - Root Transformation: Uses a root-based transformation for adjusting brightness and contrast.
 - Contrast Stretching: Adjusts brightness and contrast based on specified thresholds.
+
+## Download the Windows executable
+
+The GitHub Actions workflow builds a standalone `TransformationFromScratch_Image.exe` when code is pushed to `main`. To build it manually, open **Actions** → **Build Windows executable** → **Run workflow**. After the run completes, download the `TransformationFromScratch_Image-windows` artifact from the workflow run.

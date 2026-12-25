@@ -29,8 +29,11 @@
 import cv2 as cv
 import numpy as np
 import math
+import sys
+from pathlib import Path
 
-img = cv.imread("img1.jpg", cv.IMREAD_GRAYSCALE)
+resource_dir = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+img = cv.imread(str(resource_dir / "img1.JPG"), cv.IMREAD_GRAYSCALE)
 
 def logTransform(img, c):
     height, width = img.shape[:2]
@@ -50,5 +53,6 @@ else:
     newimg = logTransform(img, 40)
     cv.imshow("Original img", img)
     cv.imshow("after log transform", newimg)
+    cv.waitKey(0)
 
 

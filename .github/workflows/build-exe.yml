@@ -1,0 +1,32 @@
+name: Build Windows executable
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pip pyinstaller opencv-python numpy
+
+      - name: Build standalone executable
+        run: pyinstaller --noconfirm --clean --onefile --name TransformationFromScratch_Image --add-data "img1.JPG;." main.py
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: TransformationFromScratch_Image-windows
+          path: dist/TransformationFromScratch_Image.exe
+          if-no-files-found: error
